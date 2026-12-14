@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071521">
+  <title>ATS | Match Centre</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="match.css?v=3">
+
+  <style>
+    .player-selection-panel {
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px solid rgba(45,190,190,.22);
+      border-radius: 16px;
+      background: rgba(17,42,57,.48);
+    }
+
+    .selection-hint {
+      margin: 14px 0;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(18,151,139,.10);
+      color: var(--text,#dce8ef);
+      font-size: .9rem;
+    }
+
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 14px;
+    }
+
+    .player-controls .field {
+      flex: 1 1 190px;
+      min-width: 170px;
+    }
+
+    .player-controls select {
+      width: 100%;
+    }
+
+    .playing-strip small {
+      display: block;
+      margin-top: 5px;
+      opacity: .7;
+    }
+
+    .lineup-status-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .ready-label {
+      color: #19b98c;
+    }
+
+    .waiting-label {
+      color: #d69a45;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    @media(max-width:650px) {
+      .player-controls {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .player-controls .field {
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">ATS</span>
+      <span class="brand-copy">
+        <strong>ADICHU THOOKU SAAMI</strong>
+        <small>CRICKET MATCH CENTRE</small>
+      </span>
+    </a>
+
+    <div class="top-actions">
+      <span class="connection">
+        <i id="connectionDot"></i>
+        <span id="connectionStatus">FIREBASE CONNECTED</span>
+      </span>
+
+      <span class="room-chip">
+        ROOM <strong id="roomCode">------</strong>
+      </span>
+
+      <a class="back-link" href="index.html">← Auction</a>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- PAGE HEADING -->
+    <section class="page-heading">
+      <div>
+        <div class="eyebrow">T20 MATCH EXPERIENCE</div>
+        <h1>Match <span>Centre</span></h1>
+        <p>Build your playing XI. Take the field. Control every delivery.</p>
+      </div>
+
+      <div class="status-card">
+        <span>MATCH STATUS</span>
+        <strong id="matchStatus">LOADING</strong>
+      </div>
+    </section>
+
+    <!-- SCOREBOARD -->
+    <section class="scoreboard panel">
+
+      <div class="score-team">
+        <span class="team-caption">YOUR FRANCHISE</span>
+        <div class="team-emblem" id="myTeamEmblem">ATS</div>
+        <h2 id="myTeamName">Your Team</h2>
+        <small id="myTeamPlayers">Auction squad loading...</small>
+      </div>
+
+      <div class="score-middle">
+        <div class="innings-label" id="currentInnings">MATCH SETUP</div>
+
+        <div class="score-number" id="score">
+          0<span>/0</span>
+        </div>
+
+        <div class="overs-line">
+          OVERS <strong id="overs">0.0 / 20</strong>
+        </div>
+
+        <div class="batting-label">
+          BATTING <strong id="battingTeamName">Not started</strong>
+        </div>
+
+        <div class="target-line">
+          TARGET <strong id="targetText">—</strong>
+        </div>
+
+        <div class="target-line" id="requiredText">
+          First innings
+        </div>
+
+        <small>
+          RUN RATE <strong id="runRate">0.00</strong>
+          · EXTRAS <strong id="extrasScore">0</strong>
+        </small>
+      </div>
+
+      <div class="score-team opponent">
+        <span class="team-caption">OPPOSITION</span>
+        <div class="team-emblem opponent-emblem" id="opponentEmblem">VS</div>
+        <h2 id="teamBName">Select Opponent</h2>
+        <small id="opponentPlayers">Waiting for selection</small>
+      </div>
+
+    </section>
+
+    <section class="layout-grid">
+
+      <div class="main-column">
+
+        <!-- MATCH SETUP -->
+        <section class="panel section-panel" id="setupSection">
+
+          <div class="section-title">
+            <div>
+              <div class="eyebrow">01 / MATCH SETUP</div>
+              <h2>Choose Your Opponent</h2>
+              <p>Select a franchise with an auction squad.</p>
+            </div>
+
+            <span class="step-number">01</span>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="opponentSelect">OPPOSITION TEAM</label>
+
+              <select id="opponentSelect">
+                <option value="">Loading teams...</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary" id="createMatchBtn">
+              CREATE MATCH
+            </button>
+          </div>
+
+          <p class="help-text" id="setupHelp">
+            Your auction squad will be loaded from Firestore.
+          </p>
+
+          <p class="help-text" id="setupMessage">
+            Both teams must select their Playing XI.
+          </p>
+
+        </section>
+
+        <!-- PLAYING XI -->
+        <section class="panel section-panel" id="lineupSection">
+
+          <div class="section-title">
+            <div>
+              <div class="eyebrow">02 / TEAM SELECTION</div>
+              <h2>Playing XI</h2>
+              <p>Select 11 players from your purchased auction squad.</p>
+            </div>
+
+            <span class="count-pill">
+              <strong id="selectedCount">0</strong> / 11 SELECTED
+            </span>
+          </div>
+
+          <div class="squad-toolbar">
+            <div class="squad-summary">
+              <strong id="lineupTeamName">Your Team</strong>
+              <span id="squadTotal">0 players available</span>
+            </div>
+
+            <button class="btn btn-outline btn-small" id="autoSelectBtn">
+              AUTO SELECT XI
+            </button>
+          </div>
+
+          <div class="squad-list" id="squadSelection">
+            <div class="empty-state">
+              Loading your auction players...
+            </div>
+          </div>
+
+          <div class="section-footer">
+            <span class="help-text">Choose exactly 11 players.</span>
+
+            <button class="btn btn-primary" id="saveXIButton">
+              READY FOR TOSS
+            </button>
+          </div>
+
+          <p class="help-text" id="lineupStatus"></p>
+
+        </section>
+
+        <!-- TOSS -->
+        <section class="panel section-panel hidden" id="tossSection">
+
+          <div class="section-title">
+            <div>
+              <div class="eyebrow">03 / MATCH DECISION</div>
+              <h2>Toss Ceremony</h2>
+              <p>The toss winner decides whether to bat or bowl first.</p>
+            </div>
+
+            <span class="step-number">03</span>
+          </div>
+
+          <div class="toss-box">
+
+            <div class="toss-coin">T</div>
+
+            <div class="toss-copy">
+              <strong id="tossResult">Waiting for both teams</strong>
+              <span id="tossDescription">
+                Both Playing XI selections must be ready first.
+              </span>
+            </div>
+
+            <button class="btn btn-primary" id="tossButton">
+              CONDUCT TOSS
+            </button>
+
+          </div>
+
+          <div class="toss-actions">
+            <button class="btn btn-outline" id="chooseBat">
+              BAT FIRST
+            </button>
+
+            <button class="btn btn-outline" id="chooseBowl">
+              BOWL FIRST
+            </button>
+          </div>
+
+          <div class="section-footer">
+            <span class="help-text">
+              Only the toss-winning team can choose.
+            </span>
+
+            <button class="btn btn-primary" id="startMatchButton" disabled>
+              START MATCH
+            </button>
+          </div>
+
+        </section>
+
+        <!-- LIVE MATCH -->
+        <section class="panel section-panel hidden" id="liveMatchSection">
+
+          <div class="section-title">
+            <div>
+              <div class="eyebrow">04 / LIVE GAMEPLAY</div>
+              <h2>On The Field</h2>
+              <p>Record each delivery manually.</p>
+            </div>
+
+            <span class="live-pill">
+              <i></i> LIVE
+            </span>
+          </div>
+
+          <!-- CURRENT PLAYERS -->
+          <div class="playing-strip">
+
+            <div>
+              <span>STRIKER</span>
+              <strong id="strikerName">Not selected</strong>
+              <small id="strikerStats">—</small>
+            </div>
+
+            <div>
+              <span>NON-STRIKER</span>
+              <strong id="nonStrikerName">Not selected</strong>
+              <small id="nonStrikerStats">—</small>
+            </div>
+
+            <div>
+              <span>BOWLER</span>
+              <strong id="bowlerName">Not selected</strong>
+              <small id="bowlerStats">—</small>
+            </div>
+
+          </div>
+
+          <div class="selection-hint" id="selectionHint">
+            Waiting for player selection.
+          </div>
+
+          <!-- OPENING BATTERS -->
+          <div class="player-selection-panel hidden" id="openingSelectionPanel">
+
+            <div class="section-title">
+              <div>
+                <span class="eyebrow">BATTING TEAM</span>
+                <h3>Opening Batters</h3>
+                <p>Select striker and non-striker.</p>
+              </div>
+            </div>
+
+            <div class="player-controls">
+
+              <div class="field">
+                <label for="strikerSelect">STRIKER</label>
+
+                <select id="strikerSelect">
+                  <option value="">Select striker</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="nonStrikerSelect">NON-STRIKER</label>
+
+                <select id="nonStrikerSelect">
+                  <option value="">Select non-striker</option>
+                </select>
+              </div>
+
+              <button class="btn btn-primary" id="confirmOpeningButton">
+                CONFIRM OPENERS
+              </button>
+
+            </div>
+          </div>
+
+          <!-- NEXT BATTER AFTER WICKET -->
+          <div class="player-selection-panel hidden" id="nextBatterPanel">
+
+            <div class="section-title">
+              <div>
+                <span class="eyebrow">BATTING TEAM</span>
+                <h3>Next Batter</h3>
+                <p id="wicketMessage">Choose the incoming batter.</p>
+              </div>
+            </div>
+
+            <div class="player-controls">
+
+              <div class="field">
+                <label for="nextBatterSelect">NEXT BATTER</label>
+
+                <select id="nextBatterSelect">
+                  <option value="">Select next batter</option>
+                </select>
+              </div>
+
+              <button class="btn btn-primary" id="confirmNextBatterButton">
+                CONFIRM BATTER
+              </button>
+
+            </div>
+          </div>
+
+          <!-- NEXT OVER BOWLER -->
+          <div class="player-selection-panel hidden" id="nextBowlerPanel">
+
+            <div class="section-title">
+              <div>
+                <span class="eyebrow">BOWLING TEAM</span>
+                <h3>Next Over Bowler</h3>
+                <p>Select who will bowl this over.</p>
+              </div>
+            </div>
+
+            <div class="player-controls">
+
+              <div class="field">
+                <label for="nextBowlerSelect">BOWLER</label>
+
+                <select id="nextBowlerSelect">
+                  <option value="">Select bowler</option>
+                </select>
+              </div>
+
+              <button class="btn btn-primary" id="confirmNextBowlerButton">
+                CONFIRM BOWLER
+              </button>
+
+            </div>
+          </div>
+
+          <p class="help-text" id="gameplayMessage">
+            Waiting for match setup.
+          </p>
+
+          <!-- SCORING -->
+          <div class="scoring-area">
+
+            <div class="scoring-heading">
+              <div>
+                <span class="eyebrow">MANUAL SCORING</span>
+                <h3>Record Delivery</h3>
+              </div>
+
+              <span class="help-text">
+                Select the outcome of the ball
+              </span>
+            </div>
+
+            <div class="run-buttons">
+
+              <button class="run-btn" data-score="0">0</button>
+              <button class="run-btn" data-score="1">1</button>
+              <button class="run-btn" data-score="2">2</button>
+              <button class="run-btn" data-score="3">3</button>
+              <button class="run-btn boundary" data-score="4">4</button>
+              <button class="run-btn boundary" data-score="6">6</button>
+              <button class="run-btn wicket" data-score="W">W</button>
+
+            </div>
+
+            <div class="extra-buttons">
+
+              <button class="btn btn-extra" data-score="WD">
+                WIDE +1
+              </button>
+
+              <button class="btn btn-extra" data-score="NB">
+                NO BALL +1
+              </button>
+
+              <button class="btn btn-outline" id="undoBallBtn">
+                UNDO LAST BALL
+              </button>
+
+            </div>
+          </div>
+
+          <!-- INNINGS CONTROLS -->
+          <div class="innings-footer">
+
+            <button class="btn btn-outline hidden" id="startSecondInningsBtn">
+              START SECOND INNINGS
+            </button>
+
+            <button class="btn btn-primary hidden" id="completeMatchBtn">
+              MATCH COMPLETED
+            </button>
+
+          </div>
+
+        </section>
+
+        <!-- MATCH RESULT -->
+        <section class="panel section-panel hidden" id="resultSection">
+
+          <div class="eyebrow">FULL TIME</div>
+
+          <h2 id="matchResult">Match completed</h2>
+
+          <p id="resultDetails">Final match result.</p>
+
+          <div id="finalScorecards"></div>
+
+          <a class="btn btn-outline" href="index.html">
+            BACK TO AUCTION
+          </a>
+
+        </section>
+
+        <!-- SCORECARD -->
+        <section class="panel section-panel">
+
+          <div class="section-title">
+            <div>
+              <div class="eyebrow">05 / MATCH REPORT</div>
+              <h2>Scorecard</h2>
+            </div>
+          </div>
+
+          <div class="scorecard-block">
+
+            <h3>Batting</h3>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>PLAYER</th>
+                    <th>STATUS</th>
+                    <th>R</th>
+                    <th>B</th>
+                    <th>4s</th>
+                    <th>6s</th>
+                    <th>SR</th>
+                  </tr>
+                </thead>
+
+                <tbody id="battingScorecard">
+                  <tr>
+                    <td colspan="7" class="table-empty">
+                      Scorecard will appear here.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div class="scorecard-block">
+
+            <h3>Bowling</h3>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>PLAYER</th>
+                    <th>O</th>
+                    <th>R</th>
+                    <th>W</th>
+                    <th>WD</th>
+                    <th>NB</th>
+                    <th>ECON</th>
+                  </tr>
+                </thead>
+
+                <tbody id="bowlingScorecard">
+                  <tr>
+                    <td colspan="7" class="table-empty">
+                      Scorecard will appear here.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="side-column">
+
+        <section class="panel side-panel">
+
+          <div class="eyebrow">LIVE MATCH</div>
+          <h3>Match Overview</h3>
+
+          <div class="overview-item">
+            <span>Format</span>
+            <strong>T20</strong>
+          </div>
+
+          <div class="overview-item">
+            <span>Overs</span>
+            <strong>20</strong>
+          </div>
+
+          <div class="overview-item">
+            <span>Playing XI</span>
+            <strong>11 / 11</strong>
+          </div>
+
+          <div class="overview-item">
+            <span>Current Over</span>
+            <strong id="sideOvers">0.0</strong>
+          </div>
+
+          <div class="overview-item">
+            <span>Innings</span>
+            <strong id="sideInnings">-</strong>
+          </div>
+
+          <div class="overview-item">
+            <span>Run rate</span>
+            <strong id="sideRunRate">0.00</strong>
+          </div>
+
+        </section>
+
+        <section class="panel side-panel">
+
+          <div class="eyebrow">BALL BY BALL</div>
+          <h3>Commentary</h3>
+
+          <div class="commentary-list" id="commentary">
+            <div class="empty-state">
+              Commentary will appear here.
+            </div>
+          </div>
+
+        </section>
+
+        <section class="panel side-panel">
+
+          <div class="eyebrow">ROOM DETAILS</div>
+          <h3>Match Room</h3>
+
+          <div class="overview-item">
+            <span>Room code</span>
+            <strong id="sideRoomCode">------</strong>
+          </div>
+
+          <div class="overview-item">
+            <span>Your team</span>
+            <strong id="sideTeamName">-</strong>
+          </div>
+
+          <div class="overview-item">
+            <span>Opponent</span>
+            <strong id="sideOpponentName">-</strong>
+          </div>
+
+        </section>
+
+      </aside>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>ADICHU THOOKU SAAMI</span>
+      <span>CRICKET AUCTION & MATCH EXPERIENCE</span>
+    </footer>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- FIREBASE -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- MATCH SCRIPT -->
+  <script src="match.js?v=4"></script>
+
+</body>
+</html>

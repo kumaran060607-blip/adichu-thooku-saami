@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>ADICHU THOOKU SAAMI | Cricket Auction</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Adichu Thooku Saami home">
+        <div class="brand-mark">AT</div>
+        <div class="brand-copy">
+          <strong>ADICHU THOOKU SAAMI</strong>
+          <span>CRICKET AUCTION LEAGUE</span>
+        </div>
+      </a>
+
+      <div class="topbar-right">
+        <div class="connection-pill">
+          <span class="connection-dot"></span>
+          <span id="connectionStatus">Connecting...</span>
+        </div>
+        <div class="season-label">SEASON 01</div>
+      </div>
+    </header>
+
+    <main id="homeScreen">
+
+      <section class="hero-section">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            THE ULTIMATE CRICKET AUCTION
+          </div>
+
+          <h1>BUILD YOUR<br><span>CHAMPIONS.</span></h1>
+
+          <p>
+            Pick your franchise. Manage your purse. Build a winning squad.
+            Your auction journey starts here.
+          </p>
+
+          <div class="hero-stats">
+            <div>
+              <strong>10</strong>
+              <span>FRANCHISES</span>
+            </div>
+            <div>
+              <strong>₹120 Cr</strong>
+              <span>TEAM PURSE</span>
+            </div>
+            <div>
+              <strong>200+</strong>
+              <span>PLAYERS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="stadium-orbit orbit-one"></div>
+          <div class="stadium-orbit orbit-two"></div>
+          <div class="hero-ball">🏏</div>
+          <div class="hero-visual-caption">
+            <span>THE AUCTION</span>
+            <strong>STARTS NOW</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel mode-panel">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">01 / GAME FORMAT</span>
+            <h2>Choose your auction mode</h2>
+          </div>
+          <span class="small-note">Select one format to continue</span>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-card active" type="button" data-mode="SOLO">
+            <span class="mode-number">01</span>
+            <span class="mode-icon">♟</span>
+            <strong>SOLO</strong>
+            <span>1 Human + 9 AI Teams</span>
+            <span class="mode-tag">SINGLE PLAYER</span>
+          </button>
+
+          <button class="mode-card" type="button" data-mode="1V1">
+            <span class="mode-number">02</span>
+            <span class="mode-icon">⚔</span>
+            <strong>1 VS 1</strong>
+            <span>2 Humans + 8 AI Teams</span>
+            <span class="mode-tag">HEAD TO HEAD</span>
+          </button>
+
+          <button class="mode-card" type="button" data-mode="LEAGUE">
+            <span class="mode-number">03</span>
+            <span class="mode-icon">🏆</span>
+            <strong>LEAGUE</strong>
+            <span>Up to 10 Human Teams</span>
+            <span class="mode-tag">MULTIPLAYER</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="setup-grid">
+
+        <div class="panel setup-panel">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">02 / HOST A GAME</span>
+              <h2>Create auction room</h2>
+            </div>
+            <span class="setup-icon">＋</span>
+          </div>
+
+          <label class="field-label" for="hostName">YOUR MANAGER NAME</label>
+          <input id="hostName" class="text-input" type="text"
+                 maxlength="24" placeholder="Enter manager name">
+
+          <label class="field-label" for="createTeamSelect">SELECT YOUR FRANCHISE</label>
+          <select id="createTeamSelect" class="text-input"></select>
+
+          <div class="selected-franchise" id="selectedFranchisePreview">
+            <span class="preview-color"></span>
+            <span id="selectedFranchiseName">Select a franchise</span>
+          </div>
+
+          <button id="createRoomBtn" class="primary-button" type="button" disabled>
+            CREATE AUCTION ROOM <span>→</span>
+          </button>
+
+          <p class="form-footnote">A unique room code will be generated for your game.</p>
+        </div>
+
+        <div class="panel setup-panel" id="joinPanel">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">03 / JOIN A GAME</span>
+              <h2>Enter a room</h2>
+            </div>
+            <span class="setup-icon">↗</span>
+          </div>
+
+          <label class="field-label" for="joinName">YOUR MANAGER NAME</label>
+          <input id="joinName" class="text-input" type="text"
+                 maxlength="24" placeholder="Enter manager name">
+
+          <label class="field-label" for="roomCodeInput">AUCTION ROOM CODE</label>
+          <input id="roomCodeInput" class="text-input room-code-input"
+                 type="text" maxlength="6" placeholder="ENTER CODE"
+                 autocomplete="off">
+
+          <label class="field-label" for="joinTeamSelect">SELECT YOUR FRANCHISE</label>
+          <select id="joinTeamSelect" class="text-input"></select>
+
+          <button id="joinRoomBtn" class="secondary-button" type="button" disabled>
+            JOIN AUCTION ROOM <span>→</span>
+          </button>
+
+          <p class="form-footnote">You need a valid room code to join.</p>
+        </div>
+      </section>
+
+      <section class="panel franchise-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">04 / THE FRANCHISES</span>
+            <h2>Choose your side</h2>
+          </div>
+          <span class="small-note">10 teams · One champion</span>
+        </div>
+
+        <div id="franchiseGrid" class="franchise-grid"></div>
+      </section>
+
+    </main>
+
+    <main id="gameScreen" class="hidden">
+
+      <section class="game-header panel">
+        <div>
+          <span class="section-kicker">LIVE AUCTION ROOM</span>
+          <h1 id="gameRoomTitle">CRICKET AUCTION</h1>
+          <div class="game-meta">
+            <span id="displayMode">SOLO</span>
+            <span class="meta-divider"></span>
+            <span id="auctionStatus">WAITING</span>
+          </div>
+        </div>
+
+        <div class="room-code-box">
+          <span>ROOM CODE</span>
+          <strong id="displayRoomCode">------</strong>
+          <button id="copyRoomCodeBtn" type="button">COPY</button>
+        </div>
+      </section>
+
+      <section class="panel participants-panel">
+        <div class="section-heading compact-heading">
+          <div>
+            <span class="section-kicker">ROOM STATUS</span>
+            <h2>Franchise managers</h2>
+          </div>
+          <span id="participantCount" class="count-chip">0 / 10</span>
+        </div>
+        <div id="participantList" class="participant-list"></div>
+      </section>
+
+      <section class="auction-layout">
+
+        <div class="panel current-player-panel">
+          <div class="auction-topline">
+            <span class="live-label"><span></span> AUCTION FLOOR</span>
+            <span id="playerNumber" class="player-number">PLAYER 01</span>
+          </div>
+
+          <div class="player-profile">
+            <div class="player-avatar">🏏</div>
+            <div class="player-information">
+              <span id="currentPlayerCategory" class="player-category">PLAYER CATEGORY</span>
+              <h2 id="playerName">Waiting for auction</h2>
+              <p id="playerDetails">Player details will appear here</p>
+            </div>
+          </div>
+
+          <div class="player-rating-row">
+            <div>
+              <span>COUNTRY</span>
+              <strong id="playerCountry">—</strong>
+            </div>
+            <div>
+              <span>ROLE</span>
+              <strong id="playerRole">—</strong>
+            </div>
+            <div>
+              <span>OVERALL RATING</span>
+              <strong id="playerRating">—</strong>
+            </div>
+          </div>
+
+          <div class="bid-board">
+            <div class="bid-main">
+              <span>CURRENT HIGHEST BID</span>
+              <strong id="currentBid">₹2.00 Cr</strong>
+              <small id="highestBidder">No bids yet</small>
+            </div>
+            <div class="timer-box">
+              <span>TIME LEFT</span>
+              <strong id="timer">20</strong>
+              <small>SECONDS</small>
+            </div>
+          </div>
+
+          <div class="bid-actions">
+            <button id="bidBtn" class="primary-button bid-button" type="button" disabled>
+              PLACE BID <span id="nextBidAmount">₹2.00 Cr</span>
+            </button>
+          </div>
+
+          <div class="auction-message" id="auctionMessage">
+            Waiting for the host to start the auction.
+          </div>
+        </div>
+
+        <aside class="panel host-panel" id="hostControls">
+          <span class="section-kicker">MATCH CONTROL</span>
+          <h2>Host controls</h2>
+
+          <div class="host-status-card">
+            <span>YOUR ROLE</span>
+            <strong id="hostRoleLabel">MANAGER</strong>
+          </div>
+
+          <button id="startAuctionBtn" class="primary-button" type="button" disabled>
+            START AUCTION <span>→</span>
+          </button>
+
+          <button id="nextPlayerBtn" class="secondary-button" type="button" disabled>
+            CLOSE CURRENT BID
+          </button>
+
+          <p class="form-footnote">
+            Only the room host can start or manually close an auction lot.
+          </p>
+
+          <div class="host-rule-list">
+            <div><span>Opening bid</span><strong>₹2 Cr</strong></div>
+            <div><span>Bid increment</span><strong>₹0.25 Cr</strong></div>
+            <div><span>Auction timer</span><strong>20 sec</strong></div>
+          </div>
+        </aside>
+
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">FRANCHISE OVERVIEW</span>
+            <h2>All ten teams</h2>
+          </div>
+          <span class="small-note">Purchse and squad overview</span>
+        </div>
+        <div id="teamsGrid" class="teams-grid"></div>
+      </section>
+
+      <section class="bottom-grid">
+
+        <div class="panel">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">YOUR FRANCHISE</span>
+              <h2>My squad</h2>
+            </div>
+            <span id="mySquadCount" class="count-chip">0 / 25</span>
+          </div>
+
+          <div class="my-team-summary">
+            <strong id="myTeamName">No franchise selected</strong>
+            <span id="myTeamPurse">₹120.00 Cr remaining</span>
+          </div>
+
+          <div id="squadList" class="squad-list">
+            <p class="empty-state">Your purchased players will appear here.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">AUCTION FEED</span>
+              <h2>Latest activity</h2>
+            </div>
+          </div>
+
+          <div id="activityList" class="activity-list">
+            <p class="empty-state">Auction activity will appear here.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="panel results-panel hidden" id="resultsPanel">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">FINAL REPORT</span>
+            <h2>Auction results</h2>
+          </div>
+          <span class="count-chip">SEASON 01</span>
+        </div>
+        <div id="resultsContainer"></div>
+      </section>
+
+      <div class="game-footer-actions">
+        <button id="leaveRoomBtn" class="leave-button" type="button">
+          ← LEAVE ROOM
+        </button>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <span>ADICHU THOOKU SAAMI</span>
+      <span>BUILT FOR THE LOVE OF CRICKET</span>
+    </footer>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Firebase SDKs: keep this order -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- Application script: load only once -->
+  <script src="./script.js"></script>
+
+</body>
+</html>

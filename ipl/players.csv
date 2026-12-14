@@ -1,0 +1,201 @@
+Player_ID,Player_Name,Country,Category,Role,Status,Overall_Rating,Batting_Rating,Bowling_Rating,Fielding_Rating
+IN001,Virat Kohli,India,Indian,Batter,Current,97,99,55,93
+IN002,Rohit Sharma,India,Indian,Batter,Current,94,96,53,90
+IN003,Ruturaj Gaikwad,India,Indian,Batter,Current,91,93,48,87
+IN004,Shubman Gill,India,Indian,Batter,Current,94,96,51,90
+IN005,Sai Sudharsan,India,Indian,Batter,Current,89,91,48,85
+IN006,Yashasvi Jaiswal,India,Indian,Batter,Current,93,95,50,89
+IN007,Abhishek Sharma,India,Indian,All-rounder,Current,92,87,90,87
+IN008,Suryakumar Yadav,India,Indian,Batter,Current,96,98,55,92
+IN009,Shreyas Iyer,India,Indian,Batter,Current,90,92,46,86
+IN010,Rishabh Pant,India,Indian,Wicketkeeper,Current,92,93,45,90
+IN011,KL Rahul,India,Indian,Wicketkeeper,Current,91,92,45,89
+IN012,Sanju Samson,India,Indian,Wicketkeeper,Current,91,92,44,89
+IN013,Ishan Kishan,India,Indian,Wicketkeeper,Current,88,89,43,86
+IN014,Jitesh Sharma,India,Indian,Wicketkeeper,Current,83,84,37,81
+IN015,Dhruv Jurel,India,Indian,Wicketkeeper,Current,85,86,40,83
+IN016,Prabhsimran Singh,India,Indian,Wicketkeeper,Current,84,85,37,82
+IN017,Rinku Singh,India,Indian,Batter,Current,89,91,47,85
+IN018,Rajat Patidar,India,Indian,Batter,Current,88,90,47,84
+IN019,Tilak Varma,India,Indian,Batter,Current,90,92,46,86
+IN020,Devdutt Padikkal,India,Indian,Batter,Current,84,86,43,80
+IN021,Prithvi Shaw,India,Indian,Batter,Current,82,84,39,78
+IN022,Rahul Tripathi,India,Indian,Batter,Current,83,85,40,79
+IN023,Nitish Rana,India,Indian,Batter,Current,85,87,41,81
+IN024,Ajinkya Rahane,India,Indian,Batter,Current,84,86,43,80
+IN025,Angkrish Raghuvanshi,India,Indian,Batter,Current,82,84,39,78
+IN026,Manish Pandey,India,Indian,Batter,Current,82,84,41,78
+IN027,Ramandeep Singh,India,Indian,All-rounder,Current,84,80,81,79
+IN028,Anukul Roy,India,Indian,All-rounder,Current,80,75,78,75
+IN029,Vaibhav Sooryavanshi,India,Indian,Batter,Current,82,84,40,78
+IN030,Ayush Mhatre,India,Indian,Batter,Current,81,83,39,77
+IN031,Sarfaraz Khan,India,Indian,Batter,Current,83,85,42,79
+IN032,Shashank Singh,India,Indian,Batter,Current,86,88,45,82
+IN033,Nehal Wadhera,India,Indian,Batter,Current,84,86,39,80
+IN034,Priyansh Arya,India,Indian,Batter,Current,83,85,38,79
+IN035,Ashutosh Sharma,India,Indian,Batter,Current,84,86,42,80
+IN036,Sameer Rizvi,India,Indian,Batter,Current,82,84,41,78
+IN037,Axar Patel,India,Indian,All-rounder,Current,91,86,89,86
+IN038,Krunal Pandya,India,Indian,All-rounder,Current,86,84,81,81
+IN039,Hardik Pandya,India,Indian,All-rounder,Current,92,89,88,87
+IN040,Ravindra Jadeja,India,Indian,All-rounder,Current,94,89,92,89
+IN041,Shivam Dube,India,Indian,All-rounder,Current,89,86,85,84
+IN042,Venkatesh Iyer,India,Indian,All-rounder,Current,86,84,81,81
+IN043,Washington Sundar,India,Indian,All-rounder,Current,85,81,82,80
+IN044,Rahul Tewatia,India,Indian,All-rounder,Current,84,83,78,79
+IN045,Shahrukh Khan,India,Indian,All-rounder,Current,82,80,77,77
+IN046,Nitish Kumar Reddy,India,Indian,All-rounder,Current,86,84,81,81
+IN047,Harpreet Brar,India,Indian,All-rounder,Current,82,77,80,77
+IN048,Musheer Khan,India,Indian,All-rounder,Current,80,77,76,75
+IN049,Bhuvneshwar Kumar,India,Indian,Bowler,Current,90,58,92,85
+IN050,Jasprit Bumrah,India,Indian,Bowler,Current,99,65,99,94
+IN051,Mohammed Siraj,India,Indian,Bowler,Current,89,53,91,84
+IN052,Mohammed Shami,India,Indian,Bowler,Current,91,58,93,86
+IN053,Arshdeep Singh,India,Indian,Bowler,Current,90,58,92,85
+IN054,Mukesh Kumar,India,Indian,Bowler,Current,82,46,84,77
+IN055,Prasidh Krishna,India,Indian,Bowler,Current,86,52,88,81
+IN056,Kuldeep Yadav,India,Indian,Bowler,Current,92,58,94,87
+IN057,Yuzvendra Chahal,India,Indian,Bowler,Current,91,57,93,86
+IN058,Varun Chakravarthy,India,Indian,Bowler,Current,91,57,93,86
+IN059,Suyash Sharma,India,Indian,Bowler,Current,81,48,83,76
+IN060,T Natarajan,India,Indian,Bowler,Current,86,53,88,81
+IN061,Khaleel Ahmed,India,Indian,Bowler,Current,84,48,86,79
+IN062,Avesh Khan,India,Indian,Bowler,Current,85,50,87,80
+IN063,Mayank Yadav,India,Indian,Bowler,Current,87,53,89,82
+IN064,Tushar Deshpande,India,Indian,Bowler,Current,83,48,85,78
+IN065,Sandeep Sharma,India,Indian,Bowler,Current,87,51,89,82
+IN066,Ravi Bishnoi,India,Indian,Bowler,Current,89,53,91,84
+IN067,R Sai Kishore,India,Indian,Bowler,Current,84,49,86,79
+IN068,Harshal Patel,India,Indian,Bowler,Current,86,51,88,81
+IN069,Ishant Sharma,India,Indian,Bowler,Current,82,47,84,77
+IN070,Deepak Chahar,India,Indian,Bowler,Current,86,51,88,81
+IN071,Kartik Tyagi,India,Indian,Bowler,Current,81,46,83,76
+IN072,Umran Malik,India,Indian,Bowler,Current,82,47,84,77
+IN073,Yash Dayal,India,Indian,Bowler,Current,83,50,85,78
+IN074,Anshul Kamboj,India,Indian,Bowler,Current,81,47,83,76
+IN075,Harshit Rana,India,Indian,Bowler,Current,87,52,89,82
+IN076,Rasikh Dar,India,Indian,Bowler,Current,80,45,82,75
+IN077,MS Dhoni,India,Indian,Wicketkeeper,Former,95,96,48,93
+IN078,Suresh Raina,India,Indian,Batter,Former,93,95,50,89
+IN079,Yuvraj Singh,India,Indian,All-rounder,Former,94,92,89,89
+IN080,Virender Sehwag,India,Indian,Batter,Former,94,96,49,90
+IN081,Yusuf Pathan,India,Indian,All-rounder,Former,89,85,86,84
+IN082,Harbhajan Singh,India,Indian,Bowler,Former,90,56,92,85
+IN083,Robin Uthappa,India,Indian,Wicketkeeper,Former,87,88,41,85
+IN084,Ambati Rayudu,India,Indian,Batter,Former,88,90,44,84
+IN085,Gautam Gambhir,India,Indian,Batter,Former,90,92,47,86
+IN086,Irfan Pathan,India,Indian,All-rounder,Former,86,83,82,81
+IN087,Zaheer Khan,India,Indian,Bowler,Former,91,55,93,86
+IN088,Ashish Nehra,India,Indian,Bowler,Former,88,56,90,83
+IN089,Murali Vijay,India,Indian,Batter,Former,85,87,40,81
+IN090,Dinesh Karthik,India,Indian,Wicketkeeper,Former,89,90,45,87
+IN091,Sreesanth,India,Indian,Bowler,Former,83,48,85,78
+IN092,RP Singh,India,Indian,Bowler,Former,85,53,87,80
+IN093,Munaf Patel,India,Indian,Bowler,Former,82,48,84,77
+IN094,Pragyan Ojha,India,Indian,Bowler,Former,84,48,86,79
+IN095,VVS Laxman,India,Indian,Batter,Former,86,88,42,82
+IN096,Ajit Agarkar,India,Indian,Bowler,Former,84,49,86,79
+IN097,Ravichandran Ashwin,India,Indian,Bowler,Former,92,59,94,87
+IN098,Piyush Chawla,India,Indian,Bowler,Current,86,51,88,81
+IN099,Amit Mishra,India,Indian,Bowler,Former,87,55,89,82
+IN100,Shikhar Dhawan,India,Indian,Batter,Former,91,93,47,87
+OS001,Jos Buttler,England,Overseas,Wicketkeeper,Current,96,97,49,94
+OS002,Travis Head,Australia,Overseas,Batter,Current,94,96,49,90
+OS003,Phil Salt,England,Overseas,Wicketkeeper,Current,91,92,47,89
+OS004,Finn Allen,New Zealand,Overseas,Batter,Current,89,91,48,85
+OS005,Tim Seifert,New Zealand,Overseas,Wicketkeeper,Current,86,87,41,84
+OS006,Cameron Green,Australia,Overseas,All-rounder,Current,92,90,87,87
+OS007,Rachin Ravindra,New Zealand,Overseas,All-rounder,Current,88,85,84,83
+OS008,Matheesha Pathirana,Sri Lanka,Overseas,Bowler,Current,90,58,92,85
+OS009,Mustafizur Rahman,Bangladesh,Overseas,Bowler,Current,88,55,90,83
+OS010,Jacob Duffy,New Zealand,Overseas,Bowler,Current,84,49,86,79
+OS011,Jordan Cox,England,Overseas,Wicketkeeper,Current,84,85,38,82
+OS012,Josh Hazlewood,Australia,Overseas,Bowler,Current,93,59,95,88
+OS013,Nuwan Thushara,Sri Lanka,Overseas,Bowler,Current,84,48,86,79
+OS014,Romario Shepherd,West Indies,Overseas,All-rounder,Current,85,80,83,80
+OS015,Tim David,Singapore,Overseas,Batter,Current,89,91,47,85
+OS016,Pat Cummins,Australia,Overseas,Bowler,Current,94,60,96,89
+OS017,Heinrich Klaasen,South Africa,Overseas,Wicketkeeper,Current,96,97,49,94
+OS018,Kamindu Mendis,Sri Lanka,Overseas,All-rounder,Current,85,83,80,80
+OS019,Eshan Malinga,Sri Lanka,Overseas,Bowler,Current,82,50,84,77
+OS020,Liam Livingstone,England,Overseas,All-rounder,Current,91,90,85,86
+OS021,Jack Edwards,Australia,Overseas,All-rounder,Current,82,80,77,77
+OS022,Aiden Markram,South Africa,Overseas,Batter,Current,89,91,47,85
+OS023,Nicholas Pooran,West Indies,Overseas,Wicketkeeper,Current,95,96,50,93
+OS024,Mitchell Marsh,Australia,Overseas,All-rounder,Current,91,88,87,86
+OS025,Josh Inglis,Australia,Overseas,Wicketkeeper,Current,89,90,42,87
+OS026,Wanindu Hasaranga,Sri Lanka,Overseas,All-rounder,Current,91,86,89,86
+OS027,Anrich Nortje,South Africa,Overseas,Bowler,Current,87,51,89,82
+OS028,David Miller,South Africa,Overseas,Batter,Current,90,92,48,86
+OS029,Tristan Stubbs,South Africa,Overseas,Batter,Current,91,93,46,87
+OS030,Kyle Jamieson,New Zealand,Overseas,Bowler,Current,85,53,87,80
+OS031,Lungi Ngidi,South Africa,Overseas,Bowler,Current,86,54,88,81
+OS032,Glenn Phillips,New Zealand,Overseas,All-rounder,Current,89,88,83,84
+OS033,Kagiso Rabada,South Africa,Overseas,Bowler,Current,94,62,96,89
+OS034,Rashid Khan,Afghanistan,Overseas,Bowler,Current,97,62,99,92
+OS035,Jason Holder,West Indies,Overseas,All-rounder,Current,87,82,85,82
+OS036,Quinton de Kock,South Africa,Overseas,Wicketkeeper,Current,91,92,46,89
+OS037,Will Jacks,England,Overseas,All-rounder,Current,90,87,86,85
+OS038,Mitchell Santner,New Zealand,Overseas,All-rounder,Current,87,83,84,82
+OS039,Corbin Bosch,South Africa,Overseas,All-rounder,Current,82,79,78,77
+OS040,Sherfane Rutherford,West Indies,Overseas,Batter,Current,86,88,41,82
+OS041,Marco Jansen,South Africa,Overseas,All-rounder,Current,90,87,86,85
+OS042,Marcus Stoinis,Australia,Overseas,All-rounder,Current,90,86,87,85
+OS043,Cooper Connolly,Australia,Overseas,All-rounder,Current,83,82,77,78
+OS044,Xavier Bartlett,Australia,Overseas,Bowler,Current,84,52,86,79
+OS045,Ben Dwarshuis,Australia,Overseas,Bowler,Current,83,50,85,78
+OS046,Azmatullah Omarzai,Afghanistan,Overseas,All-rounder,Current,87,85,82,82
+OS047,Lockie Ferguson,New Zealand,Overseas,Bowler,Current,88,54,90,83
+OS048,Mitch Owen,Australia,Overseas,All-rounder,Current,84,81,80,79
+OS049,Dasun Shanaka,Sri Lanka,Overseas,All-rounder,Current,84,83,78,79
+OS050,Donovan Ferreira,South Africa,Overseas,All-rounder,Current,85,83,80,80
+OS051,Jofra Archer,England,Overseas,Bowler,Current,91,57,93,86
+OS052,Kwena Maphaka,South Africa,Overseas,Bowler,Current,80,44,82,75
+OS053,Lhuan-dre Pretorius,South Africa,Overseas,Wicketkeeper,Current,81,82,38,79
+OS054,Nandre Burger,South Africa,Overseas,Bowler,Current,85,51,87,80
+OS055,Sam Curran,England,Overseas,All-rounder,Current,90,85,88,85
+OS056,Shimron Hetmyer,West Indies,Overseas,Batter,Current,89,91,46,85
+OS057,Adam Milne,New Zealand,Overseas,Bowler,Current,84,52,86,79
+OS058,Dewald Brevis,South Africa,Overseas,Batter,Current,87,89,46,83
+OS059,Noor Ahmad,Afghanistan,Overseas,Bowler,Current,89,54,91,84
+OS060,Nathan Ellis,Australia,Overseas,Bowler,Current,87,55,89,82
+OS061,Jamie Overton,England,Overseas,All-rounder,Current,84,81,80,79
+OS062,Akeal Hosein,West Indies,Overseas,Bowler,Current,85,53,87,80
+OS063,Rovman Powell,West Indies,Overseas,Batter,Current,86,88,42,82
+OS064,Sunil Narine,West Indies,Overseas,All-rounder,Current,94,89,92,89
+OS065,AB de Villiers,South Africa,Overseas,Batter,Former,99,99,57,95
+OS066,Chris Gayle,West Indies,Overseas,Batter,Former,97,99,52,93
+OS067,David Warner,Australia,Overseas,Batter,Former,96,98,54,92
+OS068,Faf du Plessis,South Africa,Overseas,Batter,Former,93,95,52,89
+OS069,Andre Russell,West Indies,Overseas,All-rounder,Former,97,95,92,92
+OS070,Kieron Pollard,West Indies,Overseas,All-rounder,Former,95,91,92,90
+OS071,Dwayne Bravo,West Indies,Overseas,All-rounder,Former,92,91,86,87
+OS072,Shane Watson,Australia,Overseas,All-rounder,Former,93,91,88,88
+OS073,Lasith Malinga,Sri Lanka,Overseas,Bowler,Former,96,62,98,91
+OS074,Brendon McCullum,New Zealand,Overseas,Batter,Former,91,93,47,87
+OS075,Matthew Hayden,Australia,Overseas,Batter,Former,90,92,48,86
+OS076,Shane Warne,Australia,Overseas,Bowler,Former,96,61,98,91
+OS077,Dale Steyn,South Africa,Overseas,Bowler,Former,95,61,97,90
+OS078,Jacques Kallis,South Africa,Overseas,All-rounder,Former,97,93,94,92
+OS079,Adam Gilchrist,Australia,Overseas,Wicketkeeper,Former,95,96,48,93
+OS080,Michael Hussey,Australia,Overseas,Batter,Former,92,94,51,88
+OS081,Ricky Ponting,Australia,Overseas,Batter,Former,90,92,46,86
+OS082,Kevin Pietersen,England,Overseas,Batter,Former,91,93,50,87
+OS083,Mahela Jayawardene,Sri Lanka,Overseas,Batter,Former,90,92,47,86
+OS084,Kumar Sangakkara,Sri Lanka,Overseas,Wicketkeeper,Former,92,93,46,90
+OS085,Sanath Jayasuriya,Sri Lanka,Overseas,All-rounder,Former,91,88,87,86
+OS086,Daniel Vettori,New Zealand,Overseas,Bowler,Former,87,51,89,82
+OS087,Morne Morkel,South Africa,Overseas,Bowler,Former,89,56,91,84
+OS088,Shaun Marsh,Australia,Overseas,Batter,Former,89,91,44,85
+OS089,JP Duminy,South Africa,Overseas,All-rounder,Former,88,84,85,83
+OS090,Ross Taylor,New Zealand,Overseas,Batter,Former,88,90,43,84
+OS091,Shakib Al Hasan,Bangladesh,Overseas,All-rounder,Former,92,89,88,87
+OS092,Mashrafe Mortaza,Bangladesh,Overseas,Bowler,Former,84,51,86,79
+OS093,Tillakaratne Dilshan,Sri Lanka,Overseas,Batter,Former,89,91,47,85
+OS094,Thisara Perera,Sri Lanka,Overseas,All-rounder,Former,88,83,86,83
+OS095,Brad Hodge,Australia,Overseas,Batter,Former,87,89,43,83
+OS096,Andrew Symonds,Australia,Overseas,All-rounder,Former,92,87,90,87
+OS097,Graeme Smith,South Africa,Overseas,Batter,Former,87,89,44,83
+OS098,Herschelle Gibbs,South Africa,Overseas,Batter,Former,88,90,45,84
+OS099,Ryan ten Doeschate,Netherlands,Overseas,All-rounder,Former,86,84,81,81
+OS100,Shoaib Akhtar,Pakistan,Overseas,Bowler,Former,88,55,90,83
